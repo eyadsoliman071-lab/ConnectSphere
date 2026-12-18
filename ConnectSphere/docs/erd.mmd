@@ -1,0 +1,67 @@
+erDiagram
+    USERS ||--o{ POSTS : writes
+    USERS ||--o{ COMMENTS : writes
+    USERS ||--o{ REACTIONS : gives
+    POSTS ||--o{ COMMENTS : has
+    POSTS ||--o{ REACTIONS : receives
+    USERS ||--o{ FRIENDSHIPS : requester
+    USERS ||--o{ FRIENDSHIPS : addressee
+    USERS ||--o{ GROUPS_TABLE : creates
+    USERS ||--o{ GROUP_MEMBERS : joins
+    GROUPS_TABLE ||--o{ GROUP_MEMBERS : contains
+    GROUPS_TABLE ||--o{ POSTS : contains
+
+    USERS {
+      int user_id PK
+      varchar full_name
+      varchar username UK
+      varchar email UK
+      varchar password_hash
+      varchar bio
+      varchar profile_photo
+      timestamp joined_at
+    }
+    FRIENDSHIPS {
+      int friendship_id PK
+      int requester_id FK
+      int addressee_id FK
+      enum status
+      timestamp created_at
+      timestamp responded_at
+    }
+    POSTS {
+      int post_id PK
+      int user_id FK
+      int group_id FK
+      text body
+      varchar image_path
+      enum visibility
+      timestamp created_at
+    }
+    COMMENTS {
+      int comment_id PK
+      int post_id FK
+      int user_id FK
+      varchar body
+      timestamp created_at
+    }
+    REACTIONS {
+      int reaction_id PK
+      int post_id FK
+      int user_id FK
+      enum reaction_type
+      timestamp created_at
+    }
+    GROUPS_TABLE {
+      int group_id PK
+      varchar name
+      varchar description
+      int created_by FK
+      timestamp created_at
+    }
+    GROUP_MEMBERS {
+      int group_id PK, FK
+      int user_id PK, FK
+      enum role
+      timestamp joined_at
+    }
